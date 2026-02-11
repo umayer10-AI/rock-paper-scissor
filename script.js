@@ -25,18 +25,18 @@ const showWinner = (userWIn, userChoice, compChoice) => {
         us++;
         userScorePara.innerText = us;
         console.log("I Am Win 😎");
-        msg.innerText = `I Am Win 😎.Your ${userChoice} beats ${compChoice}`;
+        msg.innerText = `I Am Win 😎.My ${userChoice} beats ${compChoice}`;
         // msg.style.backgroundColor = "green";
     }
     else{
         cs++;
         compScorePara.innerText = cs;
-        msg.innerText = `I Am Lose 😭. ${compChoice} beats Your ${userChoice}`;
+        msg.innerText = `I Am Lose 😭. ${compChoice} beats My ${userChoice}`;
         // msg.style.backgroundColor = "skyblue";
     }
 }
 
-const playGmae = (userChoice) => {
+const playGame = (userChoice) => {
     
     const compChoice = genCompChoice();
 
@@ -46,7 +46,7 @@ const playGmae = (userChoice) => {
     else{
         let userWIn = true;
         if(userChoice === "rock"){
-            let userWIn = compChoice === "paper" ? false : true;
+            userWIn = compChoice === "paper" ? false : true;
         }
         else if(userChoice === "paper"){
             userWIn = compChoice === "scissor" ? false : true;
@@ -61,6 +61,6 @@ const playGmae = (userChoice) => {
 choices.forEach(v => {
     v.addEventListener("click", () => {
         let userChoice = v.getAttribute("id");
-        playGmae(userChoice);
+        playGame(userChoice);
     })
 })
